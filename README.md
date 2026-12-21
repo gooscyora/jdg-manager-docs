@@ -20,4 +20,6 @@ Sprzedawca może usunąć lokalne połączenie w panelu oraz niezależnie odwoł
 
 ## Kontakt
 
+E-mail: [sklepfidgetoys@gmail.com](mailto:sklepfidgetoys@gmail.com)
+
 W sprawach weryfikacji i działania integracji skontaktuj się z opiekunem przez [GitHub Issues](https://github.com/gooscyora/jdg-manager-docs/issues/new). Zgłoszenia są publiczne. Nie zamieszczaj w nich danych klientów, numerów zamówień, kluczy ani tokenów.
