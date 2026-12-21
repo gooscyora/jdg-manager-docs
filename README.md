@@ -4,19 +4,21 @@ JDG_Manager to lokalna aplikacja używana przez sprzedawcę do kontroli zamówie
 
 ## Co robi aplikacja
 
-Sprzedawca ręcznie uruchamia test połączenia lub pobiera podgląd maksymalnie 20 zamówień. Podgląd pokazuje identyfikator, status oraz kwotę do zapłaty z walutą. Aplikacja nie zmienia zamówień, ofert ani płatności i nie prowadzi synchronizacji w tle.
+Sprzedawca przegląda zamówienia z ostatnich 30 dni, oferty oraz operacje rozliczeniowe. Może odświeżać dane ręcznie lub co 15 minut przy uruchomionym programie. Lokalnie analizuje koszty, szacuje marżę i przygotowuje szkice faktur. Aplikacja nie zmienia danych w Allegro i nie wysyła dokumentów.
 
 ## Autoryzacja i uprawnienia
 
-Sprzedawca loguje się na stronie Allegro i wyraża zgodę na dostęp w ramach OAuth 2.0 Authorization Code z PKCE (S256). Aplikacja odświeża token przy odczycie, gdy jest to potrzebne.
+Sprzedawca loguje się na stronie Allegro i wyraża zgodę w ramach OAuth 2.0 Authorization Code z PKCE (S256). Aplikacja odświeża token przy odczycie. Wcześniejsze połączenia z dostępem do samych zamówień wymagają nowej zgody na dodatkowe odczyty.
 
-Obecna wersja prosi podczas autoryzacji wyłącznie o zakres `allegro:api:orders:read`. Jest on potrzebny do wywołania `GET /order/checkout-forms`. Test połączenia ogranicza wynik do jednego zamówienia i przekazuje do panelu jedynie informację o powodzeniu lub błędzie.
+| Zakres | Metoda | Cel |
+| --- | --- | --- |
+| `allegro:api:orders:read` | GET /order/checkout-forms | Test połączenia, zamówienia, pozycje, kwoty i szkice |
+| `allegro:api:sale:offers:read` | GET /sale/offers | Ceny, statusy i stany magazynowe |
+| `allegro:api:billing:read` | GET /billing/billing-entries | Prowizje, opłaty i analiza wyniku |
 
 ## Ochrona danych
 
-Panel działa lokalnie na komputerze sprzedawcy. Dostęp do komputera chroni konto Windows. Sekret aplikacji i tokeny OAuth są szyfrowane przez Windows DPAPI, oddzielnie dla produkcji i środowiska testowego. Aplikacja przetwarza odpowiedzi w pamięci i nie zapisuje pobranych zamówień w bazie.
-
-Sprzedawca może usunąć lokalne połączenie w panelu oraz niezależnie odwołać zgodę w Allegro.
+Panel jest lokalny. Dostęp do komputera chroni konto Windows. Sekret aplikacji, tokeny i osobny plik z wybranymi danymi sprzedaży chroni Windows DPAPI. Program nie utrwala pełnych odpowiedzi API ani danych kontaktowych kupujących. Odłączenie usuwa lokalną autoryzację, a dotychczasowe zaszyfrowane pliki sprzedaży pozostają na komputerze. Sprzedawca może odwołać zgodę w Allegro.
 
 ## Kontakt
 
